@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Inserra · Desenvolvimento de Software</title>
+<meta name="description" content="Estudante de Análise e Desenvolvimento de Sistemas, com foco em programação e banco de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#14202b; --muted:#53606c;
+  --line:#d5dce2; --accent:#0b6b63; --accent-ink:#ffffff; --code-bg:#14202b; --code-ink:#e7eef3; --code-key:#6fd6c8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f171e; --surface:#16212a; --ink:#e7eef3; --muted:#9aa8b4;
+    --line:#26343f; --accent:#4cc5b6; --accent-ink:#0f171e; --code-bg:#0a1015; --code-ink:#e7eef3; --code-key:#4cc5b6;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,Arial,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap;padding:1rem 0;font-weight:600}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--accent)}
+.hero{padding:5rem 0 4rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em}
+.hero .role{font-family:"Bricolage Grotesque",system-ui,Arial,sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);margin:.75rem 0 0}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:42rem;margin:1.25rem 0 2rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{color:var(--accent)}
+.btn,.card,.tags li,nav a{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(11,107,99,.28)}
+.btn.main:hover,.btn.main:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--accent);color:var(--accent-ink)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 24px rgba(11,107,99,.18)}
+.tags li:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+nav a{padding-bottom:.15rem;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.btn,.card,.tags li,nav a{transition:none}.btn:hover,.card:hover,.tags li:hover{transform:none}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem;margin:3rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
+.facts dt{font-family:"Bricolage Grotesque",system-ui,Arial,sans-serif;font-weight:700;margin-bottom:.15rem}
+.facts dd{margin:0;color:var(--muted)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:2rem;margin-bottom:1.5rem;letter-spacing:-.02em}
+.about{max-width:40rem}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--surface);padding:.4rem .9rem;border-radius:999px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem}
+.card h3{font-size:1.25rem;margin-bottom:.5rem}
+.card p{margin:.25rem 0 1rem;color:var(--muted)}
+.edu{list-style:none;margin:0;padding:0;border-left:3px solid var(--accent)}
+.edu li{padding:0 0 1.5rem 1.25rem}
+.edu strong{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.15rem}
+.edu span{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.hero{padding:3rem 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- APRESENTAÇÃO -->
+  <div class="hero">
+    <h1>Matheus Vitorelo Inserra</h1>
+    <p class="role">Desenvolvimento de software e banco de dados</p>
+    <p class="lead">Desenvolvedor em formação, com base sólida em SQL, Python e JavaScript e experiência em um sistema web completo com React, Node.js e banco de dados relacional. Busco estágio ou posição júnior em TI para contribuir com código bem organizado, comunicação clara e aprendizado contínuo.</p>
+    <div class="btns">
+      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn alt" href="#contato">Entrar em contato</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Formação</dt><dd>Análise e Desenvolvimento de Sistemas, FAM</dd></div>
+      <div><dt>Tecnologias</dt><dd>SQL, Python, JavaScript, React, Node.js</dd></div>
+      <div><dt>Idioma e local</dt><dd>Inglês intermediário, Cotia, SP</dd></div>
+    </dl>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2>Sobre mim</h2>
+    <div class="about">
+      <p>Sou estudante de Análise e Desenvolvimento de Sistemas e estou construindo minha carreira em tecnologia, com foco em desenvolvimento de software e banco de dados.</p>
+      <p>Sou formado em Jornalismo, o que me deu boa comunicação, capacidade de pesquisa e clareza para explicar e documentar assuntos técnicos. Aprendo rápido, gosto de trabalhar em equipe e cumpro prazos.</p>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIAS -->
+  <section id="tecnologias">
+    <h2>Tecnologias</h2>
+    <ul class="tags">
+      <li>SQL</li>
+      <li>SQLite</li>
+      <li>Python</li>
+      <li>JavaScript</li>
+      <li>HTML e CSS</li>
+      <li>React</li>
+      <li>Node.js e Express</li>
+      <li>Prisma</li>
+      <li>Redes</li>
+      <li>Git e GitHub</li>
+      <li>Inglês intermediário</li>
+    </ul>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <div class="grid">
+      <!-- Para cada projeto novo, copie um bloco <article class="card"> ... </article> e troque o texto e o link. -->
+      <article class="card">
+        <h3>PET Manager</h3>
+        <p>Sistema web de gestão de petshop, desenvolvido em equipe na faculdade. Tem login, administração de usuários e cadastro de animais e tutores, com banco de dados relacional, senhas protegidas e 18 testes automatizados. Feito com React, Node.js, Express, SQLite e Prisma, e documentado em artigo acadêmico.</p>
+      </article>
+      <article class="card">
+        <h3>Este portfólio</h3>
+        <p>Site pessoal criado em HTML e CSS e publicado de graça no GitHub Pages.</p>
+        <a href="https://github.com/MatheusInserra/MatheusInserra.github.io">Ver código</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="formacao">
+    <h2>Formação</h2>
+    <ul class="edu">
+      <li>
+        <strong>Análise e Desenvolvimento de Sistemas</strong>
+        <span>FAM · Cursando (2º semestre)</span>
+      </li>
+      <li>
+        <strong>Jornalismo</strong>
+        <span>Graduação concluída em 2024</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Moro em Cotia, SP. Quer conversar sobre uma oportunidade? Me chame por um destes canais:</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:matheusinserra5@gmail.com">Enviar e-mail</a>
+      <a class="btn alt" href="https://wa.me/5511950599760">WhatsApp</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/matheusvitorelo/">LinkedIn</a>
+      <a class="btn alt" href="https://github.com/MatheusInserra">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Matheus Vitorelo Inserra</div>
+</footer>
+
+</body>
+</html>
